@@ -1,0 +1,184 @@
+<section class="card" aria-labelledby="title">
+  <span class="eyebrow">Accesibilidad · respuesta multimodal</span>
+  <h1 id="title">Prueba de botones accesibles</h1>
+  <p>
+    Activa los canales que quieras probar con los controles de accesibilidad
+ fijos. Cada estado combina un mensaje visible y anunciado, una firma sonora y
+ una vibración cuando el dispositivo la admite.
+  </p>
+
+  <div class="actions" aria-label="Acciones de prueba">
+    <button
+      type="button"
+      data-feedback-action="success"
+      data-feedback-message="Transacción procesada correctamente."
+    >Probar éxito</button>
+    <button
+      type="button"
+      data-feedback-action="error"
+      data-feedback-message="Error de validación: revisa los datos ingresados."
+    >Probar error</button>
+    <button
+      type="button"
+      data-feedback-action="cancel"
+      data-feedback-message="Operación cancelada."
+    >Probar cancelación</button>
+    <button
+      type="button"
+      data-feedback-action="progress"
+      data-feedback-message="Cargando datos de prueba."
+    >Probar progreso</button>
+  </div>
+
+  <h2>Firmas por estado</h2>
+  <dl class="matrix">
+    <dt>Éxito</dt>
+    <dd>
+      Dos tonos seno ascendentes (660 → 990 Hz), 300 ms; dos pulsos de 35 ms
+      separados por una pausa de 55 ms.
+    </dd>
+    <dt>Error</dt>
+    <dd>
+      Dos tonos triangulares graves y descendentes (240 → 170 Hz), 460 ms; dos
+      pulsos de 110 ms separados por 60 ms.
+    </dd>
+    <dt>Cancelación</dt>
+    <dd>
+      Dos tonos seno medios descendentes (520 → 390 Hz), 260 ms, sin disonancia;
+      un pulso de 55 ms.
+    </dd>
+    <dt>Progreso</dt>
+    <dd>
+      Tres ticks seno suaves de 600 Hz, 420 ms en total; tres pulsos de 20 ms
+      separados por pausas de 150 ms.
+    </dd>
+  </dl>
+  <p class="help">
+    Todas las señales son menores de 2 segundos y de volumen moderado. El
+    silencio del sonido y la vibración se pueden controlar de forma
+    independiente. El mensaje visual y anunciado siempre permanece disponible.
+  </p>
+
+  <h2>Prueba de discriminación a ciegas</h2>
+  <ol class="protocol">
+    <li>
+      Invita a 2 o 3 participantes y explícales que pueden detenerse cuando
+      quieran. Usa un teléfono compatible con vibración si se evaluará ese
+      canal.
+    </li>
+    <li>
+      Sin que miren la pantalla, presenta en orden aleatorio una de las cuatro
+      acciones y pídeles que identifiquen el estado solo por oído y tacto.
+    </li>
+    <li>
+      Registra cada resultado en la fila del estado real y la columna del estado
+      que identificó el participante. Repite la prueba con las señales que se
+      confundan.
+    </li>
+  </ol>
+  <div class="participants">
+    <label>Participante 1 <input type="text" autocomplete="off" /></label>
+    <label>Participante 2 <input type="text" autocomplete="off" /></label>
+    <label>Participante 3 <input type="text" autocomplete="off" /></label>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <caption>
+        Matriz de confusión: estado real por fila, estado identificado por columna
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Estado real ↓ / Identificado →</th>
+          <th scope="col">Éxito</th>
+          <th scope="col">Error</th>
+          <th scope="col">Cancelación</th>
+          <th scope="col">Progreso</th>
+        </tr>
+      </thead>
+      <tbody>
+        {["Éxito", "Error", "Cancelación", "Progreso"].map((state) => (
+          <tr>
+            <th scope="row">{state}</th>
+            {["Éxito", "Error", "Cancelación", "Progreso"].map(
+              (recognized) => (
+                <td>
+                  <input
+                    type="number"
+                    min="0"
+                    step="1"
+                    value="0"
+                    data-confusion-cell
+                    data-real={state}
+                    data-recognized={recognized}
+                    aria-label={`${state} identificado como ${recognized}`}
+                  />
+                </td>
+              ),
+            )}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="accuracy" data-accuracy role="status" aria-live="polite">
+    Registra los resultados de la prueba para calcular el porcentaje de aciertos.
+  </p>
+  <p class="help">
+    La prueba con participantes aún no se ha realizado; no se muestran resultados
+    simulados. El objetivo es alcanzar al menos 90 % de aciertos.
+  </p>
+</section>
+
+<style>
+  .card{width:min(100% - 32px,960px);margin:48px auto;padding:clamp(20px,5vw,36px);border:1px solid #e7ebf5;border-radius:20px;background:white;color:#172554;box-shadow:0 12px 36px #253c1514;font:16px/1.55 "Nunito Sans",system-ui,sans-serif}
+  .eyebrow{color:#5a45c4;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}.card h1{font:600 clamp(24px,5vw,32px)/1.2 "Poppins",system-ui,sans-serif}.card h2{margin-top:28px;font-size:20px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}.actions button{min-height:48px;padding:0 20px;border:0;border-radius:10px;background:#5a45c4;color:white;font:700 16px inherit;cursor:pointer}.actions button:hover{filter:brightness(.9)}button:focus-visible,input:focus-visible{outline:3px solid #7057f5;outline-offset:3px}.matrix{display:grid;grid-template-columns:minmax(110px,140px) 1fr;gap:8px 16px}.matrix dt{font-weight:800}.matrix dd{margin:0}.help{color:#475569;font-size:14px}.protocol{padding-left:22px}.protocol li{margin:8px 0}.participants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.participants label{display:grid;gap:6px;font-weight:700}.participants input,.table-wrap input{min-height:40px;width:100%;border:1px solid #94a3b8;border-radius:8px;padding:6px 8px;color:#172554}.table-wrap{overflow-x:auto}.table-wrap table{width:100%;min-width:620px;border-collapse:collapse}.table-wrap caption{text-align:left;font-weight:700;padding:10px 0}.table-wrap th,.table-wrap td{border:1px solid #cbd5e1;padding:8px;text-align:center}.table-wrap th:first-child{text-align:left}.table-wrap thead th{background:#f1f5f9}.table-wrap input{max-width:90px}.accuracy{min-height:1.6em;font-weight:800}.accuracy[data-passed="true"]{color:#086b4d}.accuracy[data-passed="false"]{color:#9e2433}@media(max-width:600px){.matrix{grid-template-columns:1fr;gap:2px}.matrix dd{margin-bottom:12px}.participants{grid-template-columns:1fr}}
+</style>
+
+<script>
+  import { emitFeedback } from "../application/feedback";
+
+  const progressButton = document.querySelector<HTMLButtonElement>(
+    "[data-feedback-action='progress']",
+  );
+  progressButton?.addEventListener("click", async () => {
+    if (progressButton.disabled) return;
+    progressButton.disabled = true;
+    const source = progressButton;
+    try {
+      await new Promise((resolve) => window.setTimeout(resolve, 750));
+      emitFeedback(
+        "success",
+        "Los datos de prueba se cargaron correctamente.",
+        source,
+      );
+    } finally {
+      progressButton.disabled = false;
+    }
+  });
+
+  const accuracy = document.querySelector<HTMLElement>("[data-accuracy]");
+  const cells = Array.from(
+    document.querySelectorAll<HTMLInputElement>("[data-confusion-cell]"),
+  );
+  const updateAccuracy = () => {
+    if (!accuracy) return;
+    const total = cells.reduce((sum, cell) => sum + Number(cell.value || 0), 0);
+    if (total === 0) {
+      accuracy.textContent =
+        "Registra los resultados de la prueba para calcular el porcentaje de aciertos.";
+      accuracy.removeAttribute("data-passed");
+      return;
+    }
+    const correct = cells
+      .filter((cell) => cell.dataset.real === cell.dataset.recognized)
+      .reduce((sum, cell) => sum + Number(cell.value || 0), 0);
+    const percentage = (correct / total) * 100;
+    accuracy.dataset.passed = String(percentage >= 90);
+    accuracy.textContent =
+      `Aciertos: ${correct} de ${total} (${percentage.toFixed(1)} %). ` +
+      (percentage >= 90
+        ? "Se alcanzó el objetivo de 90 %."
+        : "Aún no se alcanza el objetivo de 90 %; revisa las confusiones y repite la prueba.");
+  };
+  cells.forEach((cell) => cell.addEventListener("input", updateAccuracy));
+</script>

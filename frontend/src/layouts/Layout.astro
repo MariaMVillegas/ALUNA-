@@ -1,0 +1,31 @@
+---
+import "../styles/global.css";
+import "../styles/accessibility.css";
+import AccessibilityPanel from "../components/AccessibilityPanel.astro";
+const { title = "Aluna | Bienestar emocional" } = Astro.props;
+---
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7057f5" />
+    <meta name="description" content="Plataforma integral de bienestar emocional y acompañamiento para estudiantes universitarios." />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen antialiased">
+    <AccessibilityPanel />
+    <div id="aluna-content"><slot /></div>
+    <p
+      id="aluna-feedback-status"
+      class="multimodal-status"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      hidden
+    ></p>
+    <script>
+      import "../scripts/multimodal-feedback";
+    </script>
+  </body>
+</html>

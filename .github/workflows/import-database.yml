@@ -1,0 +1,26 @@
+name: Importar base de datos ALUNA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar cliente PostgreSQL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Importar SQL a Render
+        env:
+          DATABASE_URL: ${{ secrets.RENDER_DATABASE_URL }}
+          PGSSLMODE: require
+        run: |
+          psql "$DATABASE_URL" \
+            --set ON_ERROR_STOP=1 \
+            --file=database/aluna_postgresql.sql
